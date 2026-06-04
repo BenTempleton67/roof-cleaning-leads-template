@@ -1,0 +1,30 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Environment variables — set actual values in Netlify dashboard, not here.
+# [build.environment]
+#   META_PIXEL_ID       — also update window.CLIENT in index.html
+#   META_ACCESS_TOKEN   — Conversions API system user token (server-side only)
+#   META_DATASET_ID     — usually same number as Meta Pixel ID
+#   FORMSPREE_ID        — also update window.CLIENT in index.html
+#   TEST_EVENT_CODE     — remove this var entirely before going live
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
